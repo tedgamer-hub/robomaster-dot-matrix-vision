@@ -1,0 +1,24 @@
+{
+  "device": "cpu",
+  "torch_version": "2.8.0",
+  "ultralytics_version": "8.4.219",
+  "metrics": {
+    "metrics/precision(B)": 0.54389178626828,
+    "metrics/recall(B)": 0.6666666666666666,
+    "metrics/mAP50(B)": 0.7003300330033003,
+    "metrics/mAP50-95(B)": 0.602013201320132,
+    "metrics/precision(P)": 0.54389178626828,
+    "metrics/recall(P)": 0.6666666666666666,
+    "metrics/mAP50(P)": 0.7003300330033003,
+    "metrics/mAP50-95(P)": 0.3541414981834318,
+    "fitness": 0.9561546995035639
+  },
+  "weights": "outputs/armor-training/best.pt",
+  "prediction_count": 5,
+  "class_names": {
+    "0": "pattern_0",
+    "1": "pattern_1",
+    "2": "pattern_2"
+  },
+  "limitations": "24张占位图案合成图片，验证集只有6个标注目标，不能代表真实新装甲检测效果。"
+}

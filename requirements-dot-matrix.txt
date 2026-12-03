@@ -1,0 +1,7 @@
+# 已在 Python 3.12 / macOS ARM64 CPU 环境验证。
+torch==2.8.0
+torchvision==0.23.0
+ultralytics==8.4.219
+opencv-python==5.1.0.95
+numpy==2.5.5
+PyYAML>=6,<7
