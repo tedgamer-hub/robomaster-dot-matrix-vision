@@ -18,6 +18,8 @@ OUTPUT = ROOT / "outputs/github-publication"
 DESTINATION = OUTPUT / "repository"
 UPSTREAM_COMMIT = "bd9f5e798fa3c6dd3b483ae6627796afb41c608d"
 CONVERTER_COMMIT = "26fe1e9dfbafd5f916a9b6687c0488e80edc69a9"
+PUBLIC_FINETUNE_WEIGHTS = Path("outputs/armor-training/dot-matrix-20261214.pt")
+PUBLIC_FINETUNE_SHA256 = "acdb3c6993ded68d068a2bddd1e0f275366b730ce584b108812ce80ee44d0c54"
 
 
 def sha256(path):
@@ -65,6 +67,8 @@ def main():
     DESTINATION = OUTPUT / "repository"
     if DESTINATION.exists():
         raise FileExistsError(f"发布目录已存在，请保留已有结果并使用新目录：{DESTINATION}")
+    if sha256(ROOT / PUBLIC_FINETUNE_WEIGHTS) != PUBLIC_FINETUNE_SHA256:
+        raise ValueError("微调权重与已核验的公开版文件不一致")
     assets = []
     asset_manifest = ROOT / "assets/upstream_assets.json"
     if asset_manifest.is_file():
@@ -133,6 +137,7 @@ def main():
     copy_file("assets/upstream_assets.json")
     for name in ("prepare_dataset.py", "train_model.py", "requirements-lock.txt", "training_summary.json", "best.pt", "MODEL_CARD.md"):
         copy_file(Path("outputs/armor-training") / name)
+    copy_file(PUBLIC_FINETUNE_WEIGHTS)
     summary_path = DESTINATION / "outputs/armor-training/training_summary.json"
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     summary["weights"] = "outputs/armor-training/best.pt"
