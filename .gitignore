@@ -32,6 +32,7 @@ outputs/armor-training/*
 !outputs/armor-training/requirements-lock.txt
 !outputs/armor-training/training_summary.json
 !outputs/armor-training/best.pt
+!outputs/armor-training/dot-matrix-20261203.pt
 !outputs/armor-training/dot-matrix-20261214.pt
 !outputs/armor-training/MODEL_CARD.md
 

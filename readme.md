@@ -19,7 +19,7 @@ python scripts/dot_matrix_detect.py
 
 默认检测 `assets/dot_matrix_examples/` 中的两张公开测试帧，并使用随仓库提供的 `outputs/armor-training/best.pt`。这些帧取自原项目公开的旧装甲录像，仅用于验证推理和数据导出；没有点阵目标真值标注。新生成的结果目录会打印在终端中。
 
-要使用 [2026-12-14 微调权重](outputs/armor-training/dot-matrix-20261214.pt)，显式指定 `--weights`：
+仓库同时提供 [12 月 3 日第二轮权重](outputs/armor-training/dot-matrix-20261203.pt)和 [12 月 14 日第三轮权重](outputs/armor-training/dot-matrix-20261214.pt)。三版的训练记录见[模型说明](outputs/armor-training/MODEL_CARD.md)。例如，选用第三轮权重时可以显式指定 `--weights`。
 
 ```sh
 python scripts/dot_matrix_detect.py --weights outputs/armor-training/dot-matrix-20261214.pt
