@@ -1,0 +1,3 @@
+/00_主代码/*.sh text eol=lf
+/00_主代码/*.cmd text eol=crlf
+/02_摄像头预览/*.cmd text eol=crlf
