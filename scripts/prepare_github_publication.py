@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+from urllib.parse import unquote
 from urllib.request import Request, urlopen
 
 import cv2
@@ -37,6 +38,7 @@ def normalize_document(path):
     content = path.read_text(encoding="utf-8")
     markdown = MarkdownIt()
     omitted_images = set()
+    replacements = {}
     for block in markdown.parse(content):
         for token in block.children or []:
             attribute = "src" if token.type == "image" else "href" if token.type == "link_open" else None
@@ -45,12 +47,16 @@ def normalize_document(path):
             url = token.attrGet(attribute)
             if not url or not url.startswith(str(ROOT) + "/"):
                 continue
+            url = unquote(url)
             relative = url[len(str(ROOT)) + 1:]
             target = DESTINATION / relative
             if token.type == "image" and not target.is_file() and block.map:
                 omitted_images.update(range(*block.map))
             replacement = target if target.exists() else DESTINATION / "docs/LOCAL_ARTIFACTS.md"
-            content = content.replace(url, Path(os.path.relpath(replacement, path.parent)).as_posix())
+            replacements[url] = Path(os.path.relpath(replacement, path.parent)).as_posix()
+    # 先处理子文件，避免目录链接的替换截断同一目录下的文件链接。
+    for url in sorted(replacements, key=len, reverse=True):
+        content = content.replace(url, replacements[url])
     if omitted_images:
         content = "\n".join(line if index not in omitted_images else ""
                             for index, line in enumerate(content.splitlines())) + "\n"
